@@ -1,0 +1,280 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECLIPSE // The Seven Gates</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d0b;color:#c5d8c8;
+ font-family:Consolas,monospace;
+}
+header{padding:35px 20px;text-align:center;
+ border-bottom:1px solid #294333}
+header h1{font-size:38px;letter-spacing:9px;
+ color:#9ed5a9;margin:12px}
+small,.muted{color:#789482}
+main{max-width:760px;margin:35px auto;padding:15px}
+.panel{border:1px solid #294333;padding:22px;
+ margin:18px 0;background:#101713}
+h2{color:#9ed5a9}
+button,input{
+ background:#101713;color:#c5d8c8;
+ border:1px solid #477653;padding:13px;
+ font:inherit;width:100%;margin-top:10px;
+}
+button{cursor:pointer}
+button:hover{background:#20392a}
+input:focus{outline:1px solid #9ed5a9}
+.gate{display:flex;justify-content:space-between;
+ align-items:center;border:1px solid #294333;
+ padding:14px;margin:9px 0;cursor:pointer}
+.gate:hover{background:#17251c}
+.lock{color:#789482}
+#content{line-height:1.8;white-space:pre-wrap}
+#feedback{margin-top:12px;color:#9ed5a9}
+footer{text-align:center;padding:35px;color:#526b59}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+ <small>ECLIPSE FOUNDATION // ARCHIVE DIVISION</small>
+ <h1>ECLIPSE</h1>
+ <p>THE SEVEN GATES</p>
+ <small>RECOVERED FILE E-001-1987</small>
+</header>
+
+<main>
+ <section class="panel">
+  <h2>TRANSMISSION 001</h2>
+  <p>We left seven gates.</p>
+  <p>Seven records. Seven fragments.</p>
+  <p>The first gate is not locked.</p>
+  <p>It is simply facing the wrong direction.</p>
+  <hr>
+  <small>DO NOT TRUST THE ORDER OF THE ARCHIVES.</small>
+ </section>
+
+ <section class="panel">
+  <h2>INVESTIGATOR PROGRESS</h2>
+  <p id="progress">0 / 7 ARCHIVES RECOVERED</p>
+  <div id="gates"></div>
+ </section>
+
+ <section class="panel" id="puzzle">
+  <h2 id="heading">SELECT AN ARCHIVE</h2>
+  <div id="content">The archive is waiting for an investigator.</div>
+  <input id="answer" placeholder="ENTER ANSWER" autocomplete="off">
+  <button id="submit">SUBMIT ANSWER</button>
+  <div id="feedback"></div>
+ </section>
+
+ <section class="panel">
+  <small>ARCHIVE SECURITY NOTICE</small>
+  <p>This is a fictional puzzle experience.
+  All network records and organizations in this
+  experience are fictional. Never investigate
+  private addresses or systems without permission.</p>
+ </section>
+</main>
+
+<footer>
+ ECLIPSE FOUNDATION · 1987–UNKNOWN
+</footer>
+
+<script>
+const stages=[
+{
+ name:"01 // THE REVERSAL",
+ content:`TRANSMISSION E-001
+
+.-. / . / -. / ..-
+- / .... / .
+-- / -. / .--.
+
+The Morse groups have been reversed.
+Reverse EACH group before decoding it.
+
+Slashes separate letters.
+Large spaces separate words.`,
+answer:"READ THE MAP",
+hint:"Reverse the dots and dashes within each group."
+},
+{
+ name:"02 // THE ATLAS",
+ content:`THREE LANDMARKS. ONE DIRECTION.
+
+A: Great Pyramid of Giza
+29.9792, 31.1342
+
+B: Eiffel Tower
+48.8584, 2.2945
+
+C: Statue of Liberty
+40.6892, -74.0445
+
+Arrange the locations from EAST TO WEST.
+
+Enter their names separated by commas.`,
+answer:"CAIRO PARIS NEW YORK",
+hint:"Compare the longitude of each landmark."
+},
+{
+ name:"03 // THE GHOST NETWORK",
+ content:`NETWORK FRAGMENT 003
+
+192.0.2.44
+
+RECORD A: 11
+RECORD B: 03
+RECORD C: 19
+
+The records must be arranged according
+to the Atlas sequence.
+
+The resulting six digits form the key.`,
+answer:"110319",
+hint:"Keep the records in their original A, B, C order."
+},
+{
+ name:"04 // THE MACHINE",
+ content:`MACHINE RECORD 004
+
+01001111 01010000
+01000101 01001110
+00100000 01010100
+01001000 01000101
+00100000 01001001
+01001110 01000100
+01000101 01011000
+
+Each group has eight bits.
+Use standard ASCII binary.`,
+answer:"OPEN THE INDEX",
+hint:"Convert each eight-bit group into an ASCII character."
+},
+{
+ name:"05 // THE FORGOTTEN VOICE",
+ content:`RECOVERED AUDIO TRANSCRIPT
+
+The silence is not empty.
+Count what remains.
+
+19 / 9 / 12 / 5 / 14 / 3 / 5
+
+A = 1
+B = 2
+C = 3 ...
+
+What word does the sequence reveal?`,
+answer:"SILENCE",
+hint:"Translate each number into its alphabet position."
+},
+{
+ name:"06 // THE NOCTURNE MANUSCRIPT",
+ content:`MANUSCRIPT FRAGMENT 006
+
+THE KEY IS SILENCE.
+
+This sentence is the translation
+of the recovered Nocturne manuscript.
+
+The fictional language has a hidden
+dictionary. Its first translation is
+the sentence above.
+
+Enter the translated sentence.`,
+answer:"THE KEY IS SILENCE",
+hint:"Use the decoded manuscript translation."
+},
+{
+ name:"07 // THE SEVENTH KEY",
+ content:`FINAL ARCHIVE
+
+You have reconstructed the seven records.
+
+Why did the ECLIPSE Foundation
+create its archive?
+
+Your answer must describe its purpose
+in two words.
+
+Think about the entire journey.`,
+answer:"PRESERVE KNOWLEDGE",
+hint:"The archive exists to keep something from being lost."
+}
+];
+
+let unlocked=Number(localStorage.getItem("eclipseUnlocked")||0);
+unlocked=Math.max(0,Math.min(7,unlocked));
+let selected=0;
+
+function render(){
+ const container=document.getElementById("gates");
+ container.innerHTML="";
+ stages.forEach((s,i)=>{
+  const el=document.createElement("div");
+  el.className="gate";
+  el.innerHTML=`<span>${s.name}</span>
+  <span class="lock">${i<unlocked?"UNLOCKED":
+  i===unlocked?"AVAILABLE":"LOCKED"}</span>`;
+  el.onclick=()=>openStage(i);
+  container.appendChild(el);
+ });
+ document.getElementById("progress").textContent=
+ `${unlocked} / 7 ARCHIVES RECOVERED`;
+}
+
+function openStage(i){
+ if(i>unlocked)return;
+ selected=i;
+ document.getElementById("heading").textContent=
+ stages[i].name;
+ document.getElementById("content").textContent=
+ stages[i].content;
+ document.getElementById("answer").value="";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("answer").disabled=i<unlocked;
+ document.getElementById("submit").disabled=i<unlocked;
+ document.getElementById("submit").textContent=
+ i<unlocked?"ARCHIVE COMPLETED":"SUBMIT ANSWER";
+}
+
+document.getElementById("submit").onclick=()=>{
+ const entered=document.getElementById("answer")
+ .value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+ const expected=stages[selected].answer
+ .replace(/[^A-Z0-9]/g,"");
+
+ const feedback=document.getElementById("feedback");
+
+ if(entered===expected){
+  feedback.textContent="ACCESS GRANTED // ARCHIVE RECOVERED";
+  if(selected===unlocked){
+   unlocked++;
+   localStorage.setItem("eclipseUnlocked",unlocked);
+  }
+  render();
+  if(unlocked===7){
+   feedback.textContent=
+   "ALL SEVEN GATES OPEN. WELCOME TO THE ARCHIVE.";
+  }
+ }else{
+  feedback.textContent="ACCESS DENIED // "+stages[selected].hint;
+ }
+};
+
+document.getElementById("answer").addEventListener(
+ "keydown",e=>{
+  if(e.key==="Enter")
+   document.getElementById("submit").click();
+ }
+);
+
+render();
+openStage(0);
+</script>
+</body>
+</html>
