@@ -1,7 +1,288 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>ECLIPSE // THE ARCHIVE</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #050505;
+  --panel: #0b0b0b;
+  --border: #242424;
+  --text: #d0d0d0;
+  --muted: #666;
+  --red: #a52a2a;
+  --green: #8eaa91;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Courier New", monospace;
+  min-height: 100vh;
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 22px 18px;
+  text-align: center;
+}
+
+.logo {
+  color: #eee;
+  font-size: 27px;
+  letter-spacing: 9px;
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 10px;
+}
+
+main {
+  width: min(760px, 92%);
+  margin: 35px auto;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.status {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.warning {
+  color: var(--red);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+h2 {
+  color: #eee;
+  font-size: 17px;
+  letter-spacing: 3px;
+  font-weight: normal;
+  margin: 15px 0;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 13px;
+  color: #aaa;
+}
+
+#progressText {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+.track {
+  height: 3px;
+  background: #202020;
+  margin-top: 12px;
+}
+
+#progressBar {
+  height: 3px;
+  width: 0%;
+  background: var(--red);
+  transition: width .3s;
+}
+
+#puzzle {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.9;
+  font-size: 13px;
+  color: #c5c5c5;
+  margin-top: 22px;
+}
+
+input {
+  width: 100%;
+  background: #030303;
+  color: #eee;
+  border: 1px solid #383838;
+  outline: none;
+  padding: 15px;
+  margin-top: 20px;
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 2px;
+  border-radius: 0;
+}
+
+input:focus {
+  border-color: #888;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  background: #171717;
+  border: 1px solid #444;
+  color: #eee;
+  font-family: inherit;
+  letter-spacing: 3px;
+  cursor: pointer;
+}
+
+button:active {
+  background: #292929;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: wait;
+}
+
+#message {
+  min-height: 25px;
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.success {
+  color: var(--green);
+}
+
+.failure {
+  color: #b85a5a;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 12px;
+  border-top: 1px solid var(--border);
+  color: #444;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.hidden {
+  display: none;
+}
+
+@media(max-width:480px) {
+  header {
+    padding: 25px 10px;
+  }
+
+  .logo {
+    font-size: 22px;
+    letter-spacing: 6px;
+  }
+
+  main {
+    margin: 22px auto;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1 class="logo">ECLIPSE</h1>
+  <div class="subtitle">THE ARCHIVE // ACCESS RESTRICTED</div>
+</header>
+
+<main>
+
+  <section class="panel">
+    <div class="status" id="connection">
+      INITIALIZING ARCHIVE...
+    </div>
+
+    <h2>INVESTIGATOR RECORD</h2>
+
+    <p>
+      An unidentified archive has been recovered.
+      Ten records remain sealed.
+    </p>
+
+    <div id="progressText">Progress: 0 / 10</div>
+
+    <div class="track">
+      <div id="progressBar"></div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="game">
+    <div class="warning" id="gateNumber">
+      RECORD 001
+    </div>
+
+    <h2 id="gateTitle"></h2>
+
+    <div id="puzzle"></div>
+
+    <input
+      id="answer"
+      type="text"
+      autocomplete="off"
+      autocapitalize="characters"
+      spellcheck="false"
+      placeholder="ENTER RESPONSE"
+    >
+
+    <button id="submit">SUBMIT RESPONSE</button>
+
+    <div id="message"></div>
+  </section>
+
+  <section class="panel hidden" id="finished">
+    <div class="status">ARCHIVE COMPLETE</div>
+    <h2>YOU WERE THE LAST PIECE.</h2>
+    <p>
+      The records were never waiting to be discovered.
+      They were waiting for someone to discover them.
+    </p>
+    <p>
+      The archive is now aware of its observer.
+    </p>
+    <div class="warning">END OF TRANSMISSION.</div>
+  </section>
+
+</main>
+
+<footer>
+  ECLIPSE FOUNDATION // EST. UNKNOWN
+</footer>
+
+<script>
+"use strict";
+
+const API =
+  "https://eclipse-archive-api.antixerophthalmics.workers.dev";
+
 const stages = [
 {
-  name: "01 // THE RETURNING SIGNAL",
+  name: "THE RETURNING SIGNAL",
   content: `TRANSMISSION E-001
 
 ... ..- . .... .--. .-. ---
@@ -17,7 +298,7 @@ Do not reverse the marks themselves.
 Recover the name.`
 },
 {
-  name: "02 // THE BINARY PORTRAIT",
+  name: "THE BINARY PORTRAIT",
   content: `RECOVERED DATA 002
 
 01000100 01000101 01001100
@@ -33,7 +314,7 @@ Greek sanctuary.
 No punctuation.`
 },
 {
-  name: "03 // THE THREE MERIDIANS",
+  name: "THE THREE MERIDIANS",
   content: `GEOGRAPHICAL RECORD 003
 
 A
@@ -55,8 +336,9 @@ Join them together.
 No spaces.`
 },
 {
-  name: "04 // THE THREE-PAGE MANUSCRIPT",
+  name: "THE THREE-PAGE MANUSCRIPT",
   content: `MANUSCRIPT IV
+
 PAGE I
 
 AOL HYJOPCL YLTLTILYZ
@@ -80,7 +362,7 @@ Do not treat them as separate answers.
 Recover the word repeated in the final line.`
 },
 {
-  name: "05 // THE BLACK TABLET",
+  name: "THE BLACK TABLET",
   content: `TABLET RECORD 005
 
 (5 × 3) - 1
@@ -104,7 +386,7 @@ Rearrange the letters into the name
 of a naturally occurring volcanic glass.`
 },
 {
-  name: "06 // THE BOOK OF THE OPERATOR",
+  name: "THE BOOK OF THE OPERATOR",
   content: `RECOVERED SIGNAL
 
 .... - .. -
@@ -137,10 +419,10 @@ Rearrange the three extracted letters
 into a word.`
 },
 {
-  name: "07 // THE ENIGMA FILE",
+  name: "THE ENIGMA FILE",
   content: `ENCRYPTED TRANSMISSION
 
-YPQUWC
+YPUQWC
 
 Two transformations were applied.
 
@@ -156,7 +438,7 @@ The result is the name of a famous
 German cipher machine.`
 },
 {
-  name: "08 // THE ERASED PAGE",
+  name: "THE ERASED PAGE",
   content: `ARCHIVE FRAGMENT 008
 
 50 41 4C 49 4D 50 53 45 53 54
@@ -171,7 +453,7 @@ whose earlier writing was erased or scraped
 to make room for new text.`
 },
 {
-  name: "09 // THE VANISHED LIBRARY",
+  name: "THE VANISHED LIBRARY",
   content: `LOCATION RECORD 009
 
 31.2089 N
@@ -189,7 +471,7 @@ Research the location.
 Submit the city name.`
 },
 {
-  name: "10 // THE LAST TRANSMISSION",
+  name: "THE LAST TRANSMISSION",
   content: `FINAL TRANSMISSION
 
 You decoded the signals.
@@ -215,3 +497,198 @@ ONE WORD.
 END OF TRANSMISSION.`
 }
 ];
+
+let token = null;
+let unlocked = 0;
+let busy = false;
+
+const connection = document.getElementById("connection");
+const game = document.getElementById("game");
+const finished = document.getElementById("finished");
+const gateNumber = document.getElementById("gateNumber");
+const gateTitle = document.getElementById("gateTitle");
+const puzzle = document.getElementById("puzzle");
+const answer = document.getElementById("answer");
+const submit = document.getElementById("submit");
+const message = document.getElementById("message");
+const progressText = document.getElementById("progressText");
+const progressBar = document.getElementById("progressBar");
+
+function showProgress() {
+  progressText.textContent =
+    "Progress: " + unlocked + " / " + stages.length;
+
+  progressBar.style.width =
+    (unlocked / stages.length * 100) + "%";
+}
+
+function showGate() {
+  showProgress();
+
+  if (unlocked >= stages.length) {
+    game.classList.add("hidden");
+    finished.classList.remove("hidden");
+    return;
+  }
+
+  finished.classList.add("hidden");
+  game.classList.remove("hidden");
+
+  const stage = stages[unlocked];
+
+  gateNumber.textContent =
+    "RECORD " + String(unlocked + 1).padStart(3, "0");
+
+  gateTitle.textContent = stage.name;
+  puzzle.textContent = stage.content;
+
+  answer.value = "";
+  message.textContent = "";
+  message.className = "";
+}
+
+async function api(path, options = {}) {
+  const headers = {
+    "Content-Type": "application/json",
+    ...(options.headers || {})
+  };
+
+  if (token) {
+    headers.Authorization = "Bearer " + token;
+  }
+
+  const response = await fetch(API + path, {
+    ...options,
+    headers
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || "Server request failed.");
+  }
+
+  return data;
+}
+
+async function initialize() {
+  try {
+    connection.textContent = "CONNECTING TO ARCHIVE...";
+
+    token = localStorage.getItem("eclipse_token");
+
+    if (token) {
+      try {
+        const progress = await api("/progress");
+
+        unlocked = progress.unlocked;
+      } catch (error) {
+        if (
+          error.message.includes("Invalid investigator token") ||
+          error.message.includes("Missing investigator token")
+        ) {
+          localStorage.removeItem("eclipse_token");
+          token = null;
+        } else {
+          throw error;
+        }
+      }
+    }
+
+    if (!token) {
+      const session = await api("/start", {
+        method: "POST",
+        body: JSON.stringify({})
+      });
+
+      token = session.token;
+      localStorage.setItem("eclipse_token", token);
+      unlocked = session.unlocked;
+    }
+
+    connection.textContent = "ARCHIVE CONNECTION ESTABLISHED";
+    connection.className = "status";
+
+    showGate();
+
+  } catch (error) {
+    connection.textContent = "ARCHIVE CONNECTION FAILED";
+    connection.className = "warning";
+
+    message.textContent =
+      error.message + " Check the Worker and database configuration.";
+
+    message.className = "failure";
+    game.classList.remove("hidden");
+    gateTitle.textContent = "CONNECTION ERROR";
+    puzzle.textContent =
+      "The archive cannot establish a connection to its server.";
+    answer.classList.add("hidden");
+    submit.classList.add("hidden");
+  }
+}
+
+async function submitAnswer() {
+  if (busy) return;
+
+  const value = answer.value.trim();
+
+  if (!value) {
+    message.textContent = "A response is required.";
+    message.className = "failure";
+    return;
+  }
+
+  busy = true;
+  submit.disabled = true;
+  submit.textContent = "TRANSMITTING...";
+
+  try {
+    const result = await api("/answer", {
+      method: "POST",
+      body: JSON.stringify({
+        answer: value
+      })
+    });
+
+    if (result.correct) {
+      unlocked = result.unlocked;
+
+      message.textContent = "RECORD ACCEPTED.";
+      message.className = "success";
+
+      showProgress();
+
+      setTimeout(() => {
+        showGate();
+      }, 900);
+
+    } else {
+      message.textContent = "RESPONSE REJECTED.";
+      message.className = "failure";
+    }
+
+  } catch (error) {
+    message.textContent = error.message;
+    message.className = "failure";
+  }
+
+  busy = false;
+  submit.disabled = false;
+  submit.textContent = "SUBMIT RESPONSE";
+}
+
+submit.addEventListener("click", submitAnswer);
+
+answer.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    submitAnswer();
+  }
+});
+
+initialize();
+</script>
+
+</body>
+      </html>
+  
