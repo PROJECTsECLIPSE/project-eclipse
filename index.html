@@ -1,297 +1,40 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ECLIPSE // The Seven Gates</title>
-
-<style>
-*{box-sizing:border-box}
-
-:root{
- --bg:#030303;
- --panel:#090909;
- --border:#292929;
- --text:#c5c5c5;
- --muted:#666;
- --white:#eee;
- --red:#831515;
-}
-
-body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Consolas,monospace;
-}
-
-header{
- text-align:center;
- padding:55px 15px;
- border-bottom:1px solid var(--border);
- background:radial-gradient(ellipse,#151515 0%,#030303 70%);
-}
-
-header h1{
- font-size:46px;
- letter-spacing:13px;
- color:#eee;
- margin:18px;
-}
-
-header p{
- letter-spacing:6px;
-}
-
-small{color:var(--muted)}
-
-main{
- max-width:850px;
- margin:35px auto;
- padding:15px;
-}
-
-.panel{
- background:var(--panel);
- border:1px solid var(--border);
- padding:23px;
- margin:20px 0;
-}
-
-h2{
- font-size:17px;
- letter-spacing:3px;
- color:#eee;
-}
-
-p{line-height:1.8}
-
-hr{
- border:0;
- border-top:1px solid var(--border);
- margin:23px 0;
-}
-
-button,input{
- width:100%;
- padding:14px;
- margin-top:12px;
- font:inherit;
- color:#ddd;
- background:#050505;
- border:1px solid #444;
-}
-
-button{cursor:pointer}
-button:hover{background:#191919;border-color:#aaa}
-button:disabled,input:disabled{opacity:.4}
-
-input:focus{outline:1px solid #aaa}
-
-.gate{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- padding:16px;
- border:1px solid #252525;
- margin:9px 0;
- cursor:pointer;
- transition:.2s;
-}
-
-.gate:hover{
- background:#171717;
- border-color:#777;
-}
-
-.lock{
- color:#666;
- font-size:11px;
-}
-
-#content{
- white-space:pre-wrap;
- overflow-wrap:anywhere;
- line-height:2.1;
- color:#ccc;
- font-size:14px;
-}
-
-.evidence{
- margin-top:20px;
-}
-
-.evidence img{
- display:block;
- width:100%;
- max-height:390px;
- object-fit:cover;
- filter:grayscale(100%) contrast(1.1) brightness(.7);
- border:1px solid #333;
-}
-
-.caption{
- font-size:10px;
- color:#666;
- margin:8px 0 22px;
-}
-
-.caption a,.location a{
- color:#aaa;
-}
-
-.location{
- border:1px solid #303030;
- padding:14px;
- margin:10px 0;
- font-size:12px;
-}
-
-.location a{
- display:inline-block;
- margin-top:9px;
-}
-
-#feedback{
- margin-top:15px;
- color:#aaa;
- letter-spacing:2px;
- font-size:12px;
-}
-
-.red{color:#9b2424}
-
-footer{
- text-align:center;
- padding:40px 10px;
- font-size:10px;
- color:#444;
- letter-spacing:3px;
-}
-
-</style>
-</head>
-
-<body>
-
-<header>
- <small>ECLIPSE FOUNDATION // ARCHIVE DIVISION</small>
- <h1>ECLIPSE</h1>
- <p>THE SEVEN GATES</p>
- <small>RECOVERED FILE E-001-1987</small>
-</header>
-
-<main>
-
-<section class="panel">
- <small>INCOMING TRANSMISSION</small>
- <h2>ARCHIVE E-001</h2>
-
- <p>Seven gates.</p>
- <p>Seven locations.</p>
- <p>Seven records that should never have survived.</p>
-
- <hr>
-
- <p class="red">THE FOUNDATION DENIES EVERYTHING.</p>
- <small>DOCUMENT STATUS: CLASSIFIED</small>
-</section>
-
-<section class="panel">
- <small>INVESTIGATOR DATABASE</small>
- <h2>RECOVERY STATUS</h2>
-
- <p id="progress">0 / 7 RECORDS RECOVERED</p>
- <div id="gates"></div>
-</section>
-
-<section class="panel" id="puzzle">
-
- <small id="record">RECORD // 000</small>
- <h2 id="heading">NO RECORD SELECTED</h2>
-
- <div id="content"></div>
-
- <div id="evidence" class="evidence"></div>
-
- <div id="locations"></div>
-
- <hr>
-
- <input
- id="answer"
- placeholder="ENTER RESPONSE"
- autocomplete="off"
- spellcheck="false"
- >
-
- <button id="submit">SUBMIT RECORD</button>
-
- <div id="feedback"></div>
-
-</section>
-
-<section class="panel">
- <small>SECURITY NOTICE</small>
- <p>
- This archive is a fictional alternate-reality puzzle.
- All investigations should remain within public,
- lawful resources. No private property or systems
- should be accessed.
- </p>
-</section>
-
-</main>
-
-<footer>
- ECLIPSE FOUNDATION · 1987–UNKNOWN
-</footer>
-
-<script>
-
-/*
- ANSWERS ARE STORED AS SHA-256 DIGESTS.
- This is not server-side security.
-*/
-
-const stages=[
-
+const stages = [
 {
- name:"01 // THE MERIDIAN",
+  name: "01 // THE RETURNING SIGNAL",
+  content: `TRANSMISSION E-001
 
- hash:"7d2b9a2cf3e8634b1b048cdb33abda4bc1fe7f6e9ebac61e5bf12f13077835dc",
+... ..- . .... .--. .-. ---
 
- content:`TRANSMISSION E-001
+Seven groups.
+Seven letters.
 
--. .-. . . -. .-- .. -.-. ....
+The transmission was received in reverse order.
 
-51° 28' 40.7" N
-00° 00' 05.4" W
+The spaces are deliberate.
+Do not reverse the marks themselves.
 
-RECORD DATE: 1987-04-19
-
-The original transmission was recovered
-from a damaged navigation instrument.
-
-The archive contains no further annotation.`,
-
- locations:[
-  {
-   name:"Royal Observatory",
-   coords:"51.4779, -0.0015",
-   url:"https://www.openstreetmap.org/?mlat=51.4779&mlon=-0.0015#map=17/51.4779/-0.0015"
-  }
- ]
+Recover the name.`
 },
-
 {
- name:"02 // THE THREE MERIDIANS",
+  name: "02 // THE BINARY PORTRAIT",
+  content: `RECOVERED DATA 002
 
- hash:"eea47526f9378d87bcc3d117daef2b3e0509242477eb5501fcfa8b91b652327d",
+01000100 01000101 01001100
+01010000 01001000 01001001
 
- content:`GEOGRAPHICAL RECORD 002
+Each group represents one character.
+Eight positions.
+Two possible states.
+
+The recovered name belongs to an ancient
+Greek sanctuary.
+
+No punctuation.`
+},
+{
+  name: "03 // THE THREE MERIDIANS",
+  content: `GEOGRAPHICAL RECORD 003
 
 A
 29.9792, 31.1342
@@ -305,430 +48,170 @@ C
 ARCHIVE ORDER:
 EAST → WEST
 
-Additional fragment:
+Identify each city using its coordinates.
+Arrange the names by longitude, east to west.
+Join them together.
 
-IV - IX - MMXX
-
-The original record contains
-three geographical references.
-
-SUBMIT THE THREE CITY NAMES
-IN THEIR CORRECT ORDER.`,
-
- locations:[
-  {
-   name:"Location A",
-   coords:"29.9792, 31.1342",
-   url:"https://www.openstreetmap.org/?mlat=29.9792&mlon=31.1342#map=16/29.9792/31.1342"
-  },
-  {
-   name:"Location B",
-   coords:"48.8584, 2.2945",
-   url:"https://www.openstreetmap.org/?mlat=48.8584&mlon=2.2945#map=16/48.8584/2.2945"
-  },
-  {
-   name:"Location C",
-   coords:"40.6892, -74.0445",
-   url:"https://www.openstreetmap.org/?mlat=40.6892&mlon=-74.0445#map=16/40.6892/-74.0445"
-  }
- ]
+No spaces.`
 },
-
 {
- name:"03 // THE STONE RECORD",
+  name: "04 // THE THREE-PAGE MANUSCRIPT",
+  content: `MANUSCRIPT IV
+PAGE I
 
- hash:"556e7147146e4be4185976d294739523376021905d5ee8ff728e5db5d4ee8150",
+AOL HYJOPCL YLTLTILYZ
 
- content:`RECOVERED DATA 003
+PAGE II
 
-01010011 01010100
-01001111 01001110
-01000101 01001000
-01000101 01001110
-01000111 01000101
+H UHTL PZ UVA H WLYZVU
 
-MORSE FRAGMENT:
+PAGE III
 
-... - --- -. .
+TLTVYF VBASPCLZ AOL DPAULZZ
 
-51° 10' 44.0" N
-01° 49' 34.0" W
+AOL MPUHS DVYK PZ TLTVYF
 
-RECORD INTEGRITY: 97.4%
+The manuscript uses a single alphabetic
+displacement throughout.
 
-The original file contains
-two independent transmissions.`,
+The three pages belong to one document.
+Do not treat them as separate answers.
 
- locations:[
-  {
-   name:"Geographical record 003",
-   coords:"51.1789, -1.8262",
-   url:"https://www.openstreetmap.org/?mlat=51.1789&mlon=-1.8262#map=16/51.1789/-1.8262"
-  }
- ]
+Recover the word repeated in the final line.`
 },
-
 {
- name:"04 // THE ORACLE",
+  name: "05 // THE BLACK TABLET",
+  content: `TABLET RECORD 005
 
- hash:"a8f3cf982d95cdec1c95118cfa6366a9091adbfc5cdf9381a5ff485e68bf9b09",
+(5 × 3) - 1
+3²
+(2³) ÷ 2
+(6 × 3) - 3
+7 - 5
+(4 × 5) - 1
+9 - 8
+3²
 
- content:`MANUSCRIPT IV
+A = 1
+B = 2
+...
+Z = 26
 
-ΓΝΩΘΙ ΣΕΑΥΤΟΝ
+Convert each result into a letter.
+The sequence is not in its final order.
 
-γνῶθι σεαυτόν
-
-DELPHI
-38.4824 N
-22.5010 E
-
-MORSE:
-
--.- -. --- .--
-
-RECORD CLASSIFICATION:
-ANCIENT / GREEK
-
-The original inscription
-was recovered from an ancient site.
-
-Its translation is absent.`,
-
- image:{
-  src:"https://commons.wikimedia.org/wiki/Special:FilePath/Hieroglyphics_in_an_Egyptian_temple.jpg",
-  alt:"Ancient carved inscriptions",
-  caption:"ARCHIVAL IMAGE // EGYPTIAN TEMPLE INSCRIPTIONS",
-  link:"https://commons.wikimedia.org/wiki/File:Hieroglyphics_in_an_Egyptian_temple.jpg"
- },
-
- locations:[
-  {
-   name:"Delphi",
-   coords:"38.4824, 22.5010",
-   url:"https://www.openstreetmap.org/?mlat=38.4824&mlon=22.5010#map=15/38.4824/22.5010"
-  }
- ]
+Rearrange the letters into the name
+of a naturally occurring volcanic glass.`
 },
-
 {
- name:"05 // THE BLACK TABLET",
+  name: "06 // THE BOOK OF THE OPERATOR",
+  content: `RECOVERED SIGNAL
 
- hash:"6a9e32e9be79bb5de28f9da2f0c65586b30a1fe2f445e3e2379e0f8b727f5704",
+.... - .. -
 
- content:`TABLET RECORD 005
+The letters are not in their final order.
 
-19 / 9 / 12 / 5 / 14 / 3 / 5
+The recovered name belongs to a man
+whose surname appears in a 1916 book
+about military ciphers.
 
-𓋹 𓂀 𓊹
+Find the book:
 
-KARNAK
-25.7188 N
-32.6573 E
+MANUAL FOR THE SOLUTION OF MILITARY CIPHERS
+PARKER HITT
 
-MORSE TRANSMISSION:
+PROJECT GUTENBERG EBOOK 48871
 
-... .. .-.. . -. -.-. .
+https://www.gutenberg.org/ebooks/48871
 
-ARCHIVE STATUS: DAMAGED
+Open the original text.
 
-The tablet was photographed
-before its removal from the record.`,
+Find Chapter I, on the page marked [1].
 
- image:{
-  src:"https://commons.wikimedia.org/wiki/Special:FilePath/Egyptian_Hieroglyphs.jpg",
-  alt:"Egyptian hieroglyphs carved into temple pillars",
-  caption:"ARCHIVAL IMAGE // KARNAK HIEROGLYPHS",
-  link:"https://commons.wikimedia.org/wiki/File:Egyptian_Hieroglyphs.jpg"
- },
+Take the sixth alphabetic character of each
+of the first three complete sentences.
 
- locations:[
-  {
-   name:"Karnak Temple Complex",
-   coords:"25.7188, 32.6573",
-   url:"https://www.openstreetmap.org/?mlat=25.7188&mlon=32.6573#map=16/25.7188/32.6573"
-  }
- ]
+Ignore spaces and punctuation.
+
+Rearrange the three extracted letters
+into a word.`
 },
-
 {
- name:"06 // THE LOST LANGUAGE",
+  name: "07 // THE ENIGMA FILE",
+  content: `ENCRYPTED TRANSMISSION
 
- hash:"77047e840d7affec9569359545c11e4c743fac06fb5fa3d2c408badd6763bae2",
+YPQUWC
 
- content:`MANUSCRIPT VI
+Two transformations were applied.
 
-LPP EEELADP VROIEJPVF
+First:
+A Caesar shift of three places forward.
 
-𒀭 𒂗 𒆠
+Second:
+Atbash.
 
-48.8606 N
-2.3376 E
+Undo them in reverse order.
 
-KEY RECORD:
-005
-
-ARCHIVE TYPE:
-VIGENÈRE
-
-The manuscript was recovered
-beside an ancient clay tablet.
-
-The final transcription is incomplete.`,
-
- image:{
-  src:"https://commons.wikimedia.org/wiki/Special:FilePath/Sumerian_Cuneiform_Stone_Tablet_AO_3866.jpg",
-  alt:"Sumerian cuneiform stone tablet",
-  caption:"ARCHIVAL IMAGE // SUMERIAN CUNEIFORM TABLET",
-  link:"https://commons.wikimedia.org/wiki/File:Sumerian_Cuneiform_Stone_Tablet_AO_3866.jpg"
- },
-
- locations:[
-  {
-   name:"Louvre Museum",
-   coords:"48.8606, 2.3376",
-   url:"https://www.openstreetmap.org/?mlat=48.8606&mlon=2.3376#map=16/48.8606/2.3376"
-  }
- ]
+The result is the name of a famous
+German cipher machine.`
 },
-
 {
- name:"07 // THE FINAL RECORD",
+  name: "08 // THE ERASED PAGE",
+  content: `ARCHIVE FRAGMENT 008
 
- hash:"05530a8f1daf6f279d8ae8b27f7aeba4eaf155c68bb9bb1f7a3d26b7fb30532b",
+50 41 4C 49 4D 50 53 45 53 54
 
- content:`FINAL TRANSMISSION
+The archive uses hexadecimal notation.
 
-.--. .-. . ... . .-. ...- .
--.- -. --- .-- .-.. . -.. --. .
+Each pair represents one byte.
+Interpret the bytes as ASCII characters.
 
-SCIENTIAM SERVA
+The resulting word describes a manuscript
+whose earlier writing was erased or scraped
+to make room for new text.`
+},
+{
+  name: "09 // THE VANISHED LIBRARY",
+  content: `LOCATION RECORD 009
 
 31.2089 N
 29.9092 E
 
-THE SEVEN RECORDS ARE CONNECTED.
+The coordinates point to a modern institution
+built near the site of an ancient library.
 
-The Foundation's final manuscript
-was recovered from the location above.
+The ancient institution was one of the
+greatest centres of learning in the
+Mediterranean world.
 
-Its last question remains unanswered.
+Research the location.
 
-WHY DID THE FOUNDATION EXIST?
+Submit the city name.`
+},
+{
+  name: "10 // THE LAST TRANSMISSION",
+  content: `FINAL TRANSMISSION
 
-TWO WORDS.`,
+You decoded the signals.
+You followed the coordinates.
+You reconstructed the manuscript.
+You searched the book.
+You recovered the erased word.
 
- locations:[
-  {
-   name:"The final geographical record",
-   coords:"31.2089, 29.9092",
-   url:"https://www.openstreetmap.org/?mlat=31.2089&mlon=29.9092#map=16/31.2089/29.9092"
-  }
- ]
+But the archive was never testing
+whether you could find its records.
+
+It was testing whether you understood
+your role in the experiment.
+
+The Foundation did not need a messenger.
+It needed someone to watch.
+
+What is the title of the person
+who watches?
+
+ONE WORD.
+
+END OF TRANSMISSION.`
 }
-
 ];
-
-let unlocked=Math.max(
- 0,
- Math.min(7,Number(localStorage.getItem("eclipseUnlocked")||0))
-);
-
-let selected=0;
-
-function render(){
-
- const container=document.getElementById("gates");
- container.innerHTML="";
-
- stages.forEach((stage,i)=>{
-
-  const el=document.createElement("div");
-  el.className="gate";
-
-  const title=document.createElement("span");
-  title.textContent=stage.name;
-
-  const status=document.createElement("span");
-  status.className="lock";
-
-  status.textContent=
-   i<unlocked?"RECOVERED":
-   i===unlocked?"ACCESSIBLE":"SEALED";
-
-  el.append(title,status);
-
-  el.onclick=()=>openStage(i);
-
-  container.appendChild(el);
-
- });
-
- document.getElementById("progress").textContent=
- `${unlocked} / 7 RECORDS RECOVERED`;
-
-}
-
-function openStage(i){
-
- if(i>unlocked)return;
-
- selected=i;
-
- const stage=stages[i];
-
- document.getElementById("record").textContent=
- `RECORD // ${String(i+1).padStart(3,"0")}`;
-
- document.getElementById("heading").textContent=
- stage.name;
-
- document.getElementById("content").textContent=
- stage.content;
-
- const evidence=document.getElementById("evidence");
- evidence.innerHTML="";
-
- if(stage.image){
-
-  const img=document.createElement("img");
-  img.src=stage.image.src;
-  img.alt=stage.image.alt;
-  img.loading="lazy";
-
-  const caption=document.createElement("div");
-  caption.className="caption";
-
-  const link=document.createElement("a");
-  link.href=stage.image.link;
-  link.target="_blank";
-  link.rel="noopener";
-  link.textContent=stage.image.caption;
-
-  caption.appendChild(link);
-
-  evidence.append(img,caption);
-
- }
-
- const locations=document.getElementById("locations");
- locations.innerHTML="";
-
- stage.locations.forEach(place=>{
-
-  const card=document.createElement("div");
-  card.className="location";
-
-  const name=document.createElement("div");
-  name.textContent=place.name;
-
-  const coords=document.createElement("p");
-  coords.textContent=place.coords;
-
-  const link=document.createElement("a");
-  link.href=place.url;
-  link.target="_blank";
-  link.rel="noopener";
-  link.textContent="OPEN GEOGRAPHICAL RECORD ↗";
-
-  card.append(name,coords,link);
-  locations.appendChild(card);
-
- });
-
- const completed=i<unlocked;
-
- document.getElementById("answer").value="";
- document.getElementById("feedback").textContent="";
-
- document.getElementById("answer").disabled=completed;
- document.getElementById("submit").disabled=completed;
-
- document.getElementById("submit").textContent=
- completed?"RECORD RECOVERED":"SUBMIT RECORD";
-
-}
-
-async function hashAnswer(value){
-
- const normalized=value.toUpperCase().replace(/[^A-Z0-9]/g,"");
-
- const data=new TextEncoder().encode(normalized);
-
- const digest=await crypto.subtle.digest("SHA-256",data);
-
- return Array.from(new Uint8Array(digest))
- .map(b=>b.toString(16).padStart(2,"0"))
- .join("");
-
-}
-
-document.getElementById("submit").onclick=async()=>{
-
- const feedback=document.getElementById("feedback");
-
- const entered=document.getElementById("answer").value;
-
- const digest=await hashAnswer(entered);
-
- if(digest===stages[selected].hash){
-
-  feedback.textContent="ACCESS GRANTED";
-
-  if(selected===unlocked){
-
-   unlocked++;
-
-   localStorage.setItem("eclipseUnlocked",unlocked);
-
-  }
-
-  render();
-
-  if(unlocked===7){
-
-   document.getElementById("heading").textContent=
-   "THE ARCHIVE IS COMPLETE";
-
-   document.getElementById("content").textContent=
-   `ALL SEVEN RECORDS RECOVERED.
-
-THE FOUNDATION REMEMBERS.
-
-ECLIPSE // END OF ARCHIVE`;
-
-   document.getElementById("evidence").innerHTML="";
-   document.getElementById("locations").innerHTML="";
-
-   document.getElementById("answer").disabled=true;
-   document.getElementById("submit").disabled=true;
-
-   feedback.textContent="ALL SEVEN GATES OPEN.";
-
-   return;
-  }
-
-  openStage(unlocked);
-
- }else{
-
-  feedback.textContent="ACCESS DENIED";
-
- }
-
-};
-
-document.getElementById("answer").addEventListener(
- "keydown",e=>{
-  if(e.key==="Enter"){
-   document.getElementById("submit").click();
-  }
- }
-);
-
-render();
-openStage(Math.min(unlocked,6));
-
-</script>
-</body>
-</html>
